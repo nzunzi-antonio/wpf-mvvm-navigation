@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using WpfAppNavigation.Models;
 using WpfAppNavigation.Services;
 using WpfAppNavigation.Stores;
 using WpfAppNavigation.ViewsModels;
@@ -23,7 +25,11 @@ namespace WpfAppNavigation.Commands
 
         public override void Execute(object? parameter)
         {
-            MessageBox.Show($"Logging in: {_viewModel.Username}...");
+            Account account = new Account()
+            {
+                Email = $"{_viewModel.Username}@test.com",
+                Username = _viewModel.Username
+            };
 
             _navigationService.Navigate();
 
