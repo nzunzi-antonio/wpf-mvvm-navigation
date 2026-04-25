@@ -16,7 +16,7 @@ namespace WpfAppNavigation
         {
             NavigationStore navigationStore = new NavigationStore();
 
-            navigationStore.CurrentViewModel = new AccountViewModel(navigationStore);
+            navigationStore.CurrentViewModel = new HomeViewModel(navigationStore);
 
             MainWindow mainWindow = new MainWindow()
             {

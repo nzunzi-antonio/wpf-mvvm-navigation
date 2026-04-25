@@ -5,11 +5,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using WpfAppNavigation.Commands;
+using WpfAppNavigation.Services;
 using WpfAppNavigation.Stores;
 
 namespace WpfAppNavigation.ViewsModels
 {
-    class AccountViewModel : ViewModelBase
+    public class AccountViewModel : ViewModelBase
     {
         public String WelcomeText => "Bem-vindo à Account! Esta é a página de contas do aplicativo.";
 
@@ -17,8 +18,7 @@ namespace WpfAppNavigation.ViewsModels
 
         public AccountViewModel(NavigationStore navigationStore) {
 
-            NavigateHomeCommand = new NavigateCommand<HomeViewModel>(navigationStore, () => new HomeViewModel(navigationStore));
-
+            NavigateHomeCommand = new NavigateCommand<HomeViewModel>(new NavigationService<HomeViewModel>(navigationStore, () => new HomeViewModel(navigationStore)));
         }
     }
 }
